@@ -1,0 +1,7 @@
+# Welcome to the MyPhysics wiki!
+
+## website structure
+    *  index.html: This file will contains homepage content; the text and images that people see when they first go to the site.
+    *  /images folder: This folder contains all the images used on the site.
+    *  /styles folder: This folder contains the CSS code used to style the site content (for example, setting text and background colors).
+    *  /scripts folder: This folder contains all the JavaScript code used to add interactive functionality to the site (e.g. buttons that load data when clicked).
