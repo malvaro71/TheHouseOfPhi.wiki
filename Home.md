@@ -1,5 +1,7 @@
 # Welcome to the MyPhysics wiki!
 
+[Github Docs](https://docs.github.com/en)
+
 ## website structure
     *  index.html: This file will contains homepage content; the text and images that people see when they first go to the site.
     *  /images folder: This folder contains all the images used on the site.
