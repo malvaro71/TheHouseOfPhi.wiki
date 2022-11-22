@@ -8,6 +8,8 @@
 
 [MathJax Documentation](https://docs.mathjax.org/en/latest/)
 
+[Using SVG to Draw Scalable Graphics](https://brainbell.com/tutorials/XML/TOC_Using_SVG_To_Draw_Scalable_Graphics.htm)
+
 ## website structure
     *  index.html: This file will contains homepage content; the text and images that people see when they first go to the site.
     *  /images folder: This folder contains all the images used on the site.
