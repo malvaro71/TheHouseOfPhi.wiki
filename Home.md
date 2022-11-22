@@ -12,6 +12,8 @@
 
 [SVG Tutorial](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial)
 
+[Making Arrows in SVG](http://thenewcode.com/1068/Making-Arrows-in-SVG)
+
 ## website structure
     *  index.html: This file will contains homepage content; the text and images that people see when they first go to the site.
     *  /images folder: This folder contains all the images used on the site.
