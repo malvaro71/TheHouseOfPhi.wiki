@@ -19,8 +19,7 @@
     *  /images folder: This folder contains all the images used on the site.
     *  /styles folder: This folder contains the CSS code used to style the site content (for example, setting text and background colors).
     *  /scripts folder: This folder contains all the JavaScript code used to add interactive functionality to the site (e.g. buttons that load data when clicked).
-
-## flip svg coordinate system
+`## flip svg coordinate system
 The best all around combo I've found for transforming to a cartesian coordinate system is pretty simple:
 
 css
@@ -37,7 +36,9 @@ svg.cartesian > g {
 /* Re-flip all <text> element descendants to their original side up. */
 svg.cartesian > g text {
   transform: scaleY(-1);
-}
+}`
+
+
 
 <html>
   <head></head>
