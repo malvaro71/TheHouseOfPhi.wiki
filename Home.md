@@ -38,6 +38,7 @@ svg.cartesian > g {
 svg.cartesian > g text {
   transform: scaleY(-1);
 }
+
 <html>
   <head></head>
   <body>
