@@ -1,4 +1,4 @@
-# Welcome to the MyPhysics wiki!
+# Welcome to TheHouseOfPhi wiki!
 
 ## References
 
