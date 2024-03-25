@@ -35,52 +35,9 @@ In mathematics, physics, and engineering, the usual way to represent points in s
 
 So the SVG Grid can be used to simulate the Cartesian Plane, flipping its y axis.
 
-### flip svg coordinate system.
+### Draw vectors in SVG: lines, markers and labels
 
-The best all around combo I've found for transforming to a cartesian coordinate system is pretty simple:
+Vectors can be drawn in SVG drawing a line and adding an arrowhead at the end of the line. Best way to add and arrowhead at the en of a line is using markers. Finally, text labels can be added to identify the vector.
 
-**css**
-``` 
-svg.cartesian {
-  display:flex;
-}
-
-/* Flip the vertical axis in <g> to emulate cartesian. */
-svg.cartesian > g {
-  transform: scaleY(-1);
-}
-
-/* Re-flip all <text> element descendants to their original side up. */
-svg.cartesian > g text {
-  transform: scaleY(-1);
-}
-```
-```
-<html>
-  <head></head>
-  <body>
-
-  <svg class="cartesian" viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid meet">
-  <g>
-    <!-- SVG Start -->
-
-    <!-- Vertical / Horizontal Axis: Can be removed if you don't want x/y axes. -->
-    <path d="M0 -100 V 200" stroke="green" stroke-width="0.5" stroke-opacity="0.5" />
-    <path d="M-100 0 H 200" stroke="green" stroke-width="0.5" stroke-opacity="0.5" />
-    
-    <!-- Plotting: This is an example plotting two points at (20, 20) and (-50, -35), replace it with your data. -->
-    <g transform="translate(20, 20)">
-      <circle r="1" />
-      <text>(20, 20)</text>
-    </g>
-    <g transform="translate(-50, -35)">
-      <circle r="0.5" />
-      <text>(-50, -35)</text>
-    </g>
-
-    <!-- SVG End -->
-  </g>
-  </svg>
-    </body>
-  </html>
+ 
 ```
