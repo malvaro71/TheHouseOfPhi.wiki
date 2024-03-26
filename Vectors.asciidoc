@@ -300,3 +300,71 @@ drawVector(svg1_1, 24, 210, 150, 5, "brown", 2, "Vector1");
 
 * Make sure the marker IDs ("Brownarrow", "Bluearrow", "Greenarrow") match the actual IDs used when creating the markers using createMarker.
 * If you want to use different markers for other vectors, you can call drawVector with different color values (which trigger the switch statement) or explicitly set the marker-end attribute in the drawVector function based on your needs.
+
+=== 'writeText' function
+
+Now, a function 'writeText' is defined in main.js for adding text elements to an SVG element.
+
+----
+//Function to write text in an SVG element
+function writeText(svgElement, text, x, y, fontSize, stroke, fill, fontWeight, id) {
+	// Create a new text element
+	var textElement = document.createElementNS("http://www.w3.org/2000/svg", "text");
+	
+	// Set the text content
+	textElement.textContent = text; 
+
+	// Set attributes for id, positioning and styling
+	textElement.setAttribute("id", id);
+	textElement.setAttribute("x", x);
+	textElement.setAttribute("y", y);
+	textElement.setAttribute("font-size", fontSize);
+	textElement.setAttribute("stroke", stroke);
+	textElement.setAttribute("fill", fill);
+	textElement.setAttribute("font-weight", fontWeight);
+
+	// Add the text element to the SVG
+	svgElement.appendChild(textElement);
+}
+----
+
+.Code explanation
+
+* This function takes nine arguments:
+- svgElement: The SVG element object where the text should be added.
+- text: The text content to be displayed (string).
+- x: X-coordinate for text positioning.
+- y: Y-coordinate for text positioning.
+- fontSize: Font size of the text (number).
+- stroke: Stroke color of the text (string like "brown").
+- fill: Fill color of the text (string like "brown").
+- fontWeight: Font weight of the text (string like "bold").
+- id (optional): Unique ID for the text element (string).
+* It creates a new text element (<text>) using document.createElementNS.
+* It sets the text content of the element using textElement.textContent = text.
+* It sets various attributes for the text element:
+- id (optional): Sets the unique ID for the text element (if provided).
+- x, y: Defines the position of the text's baseline (where it sits on the line).
+- font-size: Sets the font size of the text.
+- stroke: Sets the outline color of the text.
+- fill: Sets the fill color of the text (usually makes the text visible).
+- font-weight: Sets the boldness of the text.
+* Finally, it appends the newly created text element to the specified svgElement.
+
+.Example of usage
+----
+//Draws text
+writeText(svg1_1, "A", 0, 205, 25, "brown", "brown", "bold", "PointA");
+writeText(svg1_1, "B", 160, 25, 25, "brown", "brown", "bold", "PointB");
+----
+.Code explanation:
+
+* The code uses the previously drawn vector (with ID "Vector1") as a reference and marks initial point and end point of that vector. 
+* It calls writeText twice to label the starting and ending points of the vector:
+- The first call adds text "A" with brown color, bold weight, and ID "PointA" at position (0, 205).
+- The second call adds text "B" with brown color, bold weight, and ID "PointB" at position (160, 25).
+
+.Additional Notes:
+
+* The text positioning (x, y) refers to the baseline of the text. You might need to adjust these values based on the font size and desired alignment.
+* You can experiment with different styling options like font-family or text alignment for customization.
