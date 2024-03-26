@@ -242,3 +242,61 @@ function drawVector(svgElement, x1, y1, x2, y2, strokeColor, strokeWidth, id) {
 - stroke-width: Sets the width of the line based on the provided strokeWidth.
 * It uses a switch statement based on the strokeColor to attach the appropriate marker using marker-end. It checks for "brown", "blue", and "green" cases and sets the marker-end attribute accordingly (assuming markers with those IDs like "Brownarrow" are already defined and added to the SVG).
 * Finally, it appends the newly created line element to the specified svgElement.
+
+.The following code is an example of usage of the previously defined createMarker and drawVector functions
+
+----
+// Define global markers
+var brownMarker = createMarker("Brownarrow", "brown");
+var blueMarker = createMarker("Bluearrow", "blue");
+var greenMarker = createMarker("Greenarrow", "green");
+
+// svg1_1. A vector is represented by a directed line segment from its initial point A to its terminal point B.
+// Get the SVG element from the DOM
+var svg1_1 = document.getElementById("svg1_1");
+
+// Add the marker to the SVG
+svg1_1.appendChild(brownMarker); 
+
+// Draws a vector using existing marker already created and added to this SVG:
+drawVector(svg1_1, 24, 210, 150, 5, "brown", 2, "Vector1");
+----
+
+.Code explanation
+. Global Marker Definitions:
+
+* The code defines three global markers outside any function:
+- brownMarker: Created using createMarker with ID "Brownarrow" and fill color "brown".
+- blueMarker: Created using createMarker with ID "Bluearrow" and fill color "blue".
+- greenMarker: Created using createMarker with ID "Greenarrow" and fill color "green".
+
+. Retrieving SVG Element:
+
+* The code retrieves a reference to the SVG element using document.getElementById("svg1_1").
+
+. Adding Marker to SVG (Improved):
+
+* It directly appends the brownMarker to the SVG element using svg1_1.appendChild(brownMarker). This ensures the brown marker definition (including its path and color) is available within the SVG for referencing by lines.
+
+. Drawing a Vector with Marker:
+
+* The code calls the drawVector function with the following arguments:
+- svg1_1: The SVG element where the vector will be drawn.
+- 24, 210: Starting coordinates (x1, y1) of the vector line.
+- 150, 5: Ending coordinates (x2, y2) of the vector line.
+- "brown": Color of the vector line.
+- 2: Width of the vector line.
+- "Vector1" (optional): ID for the line element.
+
+.Explanation of drawVector Call:
+
+* Inside the drawVector function:
+- A line element is created with the provided coordinates, color, and width.
+- Since strokeColor is "brown", the switch statement will match this case and set the marker-end attribute of the line to "url(#Brownarrow)".
+- This references the brownMarker definition previously added to the SVG, attaching the brown arrowhead to the end of the drawn line.
+- Finally, the line element with the attached marker is appended to the svg1_1 element, making the vector visible within the SVG.
+
+.Additional Notes:
+
+* Make sure the marker IDs ("Brownarrow", "Bluearrow", "Greenarrow") match the actual IDs used when creating the markers using createMarker.
+* If you want to use different markers for other vectors, you can call drawVector with different color values (which trigger the switch statement) or explicitly set the marker-end attribute in the drawVector function based on your needs.
