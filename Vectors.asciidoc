@@ -74,15 +74,15 @@ JavaScript code can be used to draw vectors in SVG and define functions to draw 
 First, in the HTML code we set up an SVG element and specify and identifier:
 ----
 <svg
-    id="VectorAB" 
+    id="svg1_1" 
     width="180"
     height="220" 
     viewBox="0 0 180 220" 
     xmlns="http://www.w3.org/2000/svg">  
 </svg>
 ----
-
-Then, we create a separate JavaScript file and define a function createMarker to create marker elements dynamically. It takes two parameters to define the marker's ID customize the marker's fill color. 
+=== 'createMarker' Function
+Then, in the main.js JavaScript file, we define a function 'createMarker' to create marker elements dynamically. this function only takes two parameters to specify two marker attributes (the marker's ID and the marker's fill color), but the function could use more. 
 ----
 function createMarker(id, fillColor) {
 	var marker = document.createElementNS("http://www.w3.org/2000/svg", "marker");
@@ -104,12 +104,29 @@ function createMarker(id, fillColor) {
 }
 ----
 
-Now, a script element with JavaScript code is created to draw the same vector and text labels thar are drawn in the previous section using only SVG code. 
+Code explanation:
+
+This function takes two arguments: id (string) and fillColor (string).
+
+* It creates a new marker element using document.createElementNS.
+* It sets various attributes for the marker, including:
+- id: Sets the unique ID for the marker (e.g., "Brownarrow").
+- viewBox: Defines the size and coordinate system of the marker (10x10 units).
+- refX, refY: Specifies the reference point for marker placement on a line (usually at the end: refX=10).
+- markerWidth, markerHeight: Defines the size of the visible marker (6x6 units).
+- orient: Sets the marker orientation to automatically reverse for consistent display on lines ("auto-start-reverse").
+* It creates a path element (<path>) that defines the triangle shape of the marker head.
+* It sets attributes for the path element, including:
+- d: Defines the path data for the triangle ("M 0 0 L 10 5 L 0 10 z").
+- stroke, fill: Sets the color of the marker using the provided fillColor (e.g., "brown").
+* Finally, it appends the path element to the marker element and returns the complete marker object.
+
+Now, a script element with JavaScript code is created to draw the same vector and text labels that are drawn in the previous section using only SVG code. 
 
 ----
             <script>
                 // Get the SVG element from the DOM
-                var svg = document.getElementById("VectorAB");
+                var svg = document.getElementById("svg1_1");
 
                 // Define marker elements (call the function)
                 var brownMarker = createMarker("Brownarrow", "brown");
@@ -176,4 +193,52 @@ Now, a script element with JavaScript code is created to draw the same vector an
 * The line element is then appended to the SVG.
 * Two text labels "A" and "B" are created and appended to the SVG.
 
-It can be observed the the code needs many lines to create the elements and that are quite repetitive. So, some functions can be defined to make it simpler.
+It can be observed that the code needs many lines to create the elements and that are quite repetitive. So, some functions can be defined to make it simpler. Also, instead of insert the code in the HTML code, using <script> ... </script>, the code can be written in the main.js file, taken care that the markers are created before use them.
+
+=== 'drawVector' Function
+So, in addition to the already defined 'createMarker' function, function 'drawVector' is added to main.js:
+
+----
+//Function for drawing vectors in an SVG element using an existing marker created earlier
+function drawVector(svgElement, x1, y1, x2, y2, strokeColor, strokeWidth, id) {
+	// Create the line element with styling
+	var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+	line.setAttribute("id", id);
+	line.setAttribute("x1", x1);
+	line.setAttribute("y1", y1);
+	line.setAttribute("x2", x2);
+	line.setAttribute("y2", y2);
+	line.setAttribute("stroke", strokeColor);
+	line.setAttribute("stroke-width", strokeWidth);
+	switch(strokeColor) {
+		case "brown":
+			line.setAttribute("marker-end", "url(#Brownarrow)");
+		  break;
+		case "blue":
+			line.setAttribute("marker-end", "url(#Bluearrow)");
+		  break;
+		case "green":
+			line.setAttribute("marker-end", "url(#Greenarrow)");
+		  break;
+	  }
+	svgElement.appendChild(line);
+  }
+----
+
+.Code explanation
+
+* This function takes seven arguments:
+- svgElement: The SVG element object where the vector should be drawn.
+- x1, y1: Starting coordinates of the vector line.
+- x2, y2: Ending coordinates of the vector line.
+- strokeColor: Color of the vector line (string like "brown").
+- strokeWidth: Width of the vector line (number).
+- id: Optional ID for the line element (string).
+* It creates a line element (<line>) using document.createElementNS.
+* It sets attributes for the line element, including:
+- id (optional): Sets the unique ID for the line (if provided).
+- x1, y1, x2, y2: Defines the starting and ending points of the line.
+- stroke: Sets the color of the line based on the provided strokeColor.
+- stroke-width: Sets the width of the line based on the provided strokeWidth.
+* It uses a switch statement based on the strokeColor to attach the appropriate marker using marker-end. It checks for "brown", "blue", and "green" cases and sets the marker-end attribute accordingly (assuming markers with those IDs like "Brownarrow" are already defined and added to the SVG).
+* Finally, it appends the newly created line element to the specified svgElement.
