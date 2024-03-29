@@ -1,6 +1,4 @@
-= Cartesian Plane
-
-== SVG Grid and Cartesian Plane
+= 2.1 SVG Grid and Cartesian Plane
 For all elements, SVG uses a coordinate system or grid system similar to the one used by canvas (and by a whole lot of other computer drawing routines). That is, the top left corner of the document is considered to be the point (0,0), or point of origin. Positions are then measured in pixels from the top left corner, with the positive x direction being to the right, and the positive y direction being to the bottom.
 
 image::https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Positions/canvas_default_grid.png[Canvas Grid]
@@ -11,11 +9,11 @@ So the SVG Grid can be used to simulate the Cartesian Plane, flipping its y axis
 
 The option used here is to use cartesian plane coordinates for all the maths, and transform them in SVG grid coordinates just before drawing (a point, a line, etc.).
 
-== visual representation of a cartesian plane
+= 2.2 visual representation of a cartesian plane using JavaScript code
 
-The following code defines several functions for visualizing a cartesian plane, points and lines within an SVG element. Here's a breakdown of each function.
+The following JavaScript code defines several functions for visualizing a cartesian plane, points and lines within an SVG element. Here's a breakdown of each function.
 
-=== setUpCartesianPlane(svgElement, xMin, xMax, yMin, yMax):
+== 2.2.1 setUpCartesianPlane(svgElement, xMin, xMax, yMin, yMax):
 * Takes an SVG element and the desired range for the x and y coordinates as arguments.
 * Calculates the origin position, scale factors, and SVG element dimensions.
 * Returns an array containing these parameters for use by other functions.
@@ -43,7 +41,7 @@ function setUpCartesianPlane(svgElement, xMin, xMax, yMin, yMax){
 	return [planeScaleX, planeScaleY, xOrigin, yOrigin, svgWidth, svgHeight];
 }
 ----
-=== drawAxesInCartesianPlane(svgElement, planeParameters, yAxisText, xAxisText, OriginText):
+== 2.2.2 drawAxesInCartesianPlane(svgElement, planeParameters, yAxisText, xAxisText, OriginText):
 
 * Takes the SVG element, plane parameters array, and text labels for axes and origin as arguments.
 * Validates the plane parameters array length.
@@ -110,7 +108,7 @@ function drawAxesInCartesianPlane(svgElement, planeParameters, yAxisText, xAxisT
 }
 ----
 
-=== transformCoordinatesInCartesianPlane(coordinates, planeParameters):
+== 2.2.3 transformCoordinatesInCartesianPlane(coordinates, planeParameters):
 
 * Takes an array of coordinates (x, y) and the plane parameters array as arguments.
 * Validates both input arrays' lengths.
@@ -141,3 +139,5 @@ function transformCoordinatesInCartesianPlane(coordinates, planeParameters) {
 	return [transformedX, transformedY];
 }
 ----
+
+=== 2.2.4
