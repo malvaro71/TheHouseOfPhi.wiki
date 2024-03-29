@@ -140,4 +140,168 @@ function transformCoordinatesInCartesianPlane(coordinates, planeParameters) {
 }
 ----
 
-=== 2.2.4
+== 2.2.4 drawLineInCartesianPlane(svgElement, coordinates1, coordinates2, planeParameters, strokeColor, strokeWidth, strokeDasharray, id):
+
+* Takes the SVG element, two coordinate arrays for line start and end points, plane parameters, and line styling options as arguments.
+* Validates both coordinate arrays' lengths and the plane parameters array length.
+* Transforms the coordinates using transformCoordinatesInCartesianPlane.
+* Creates a line element with the specified styling attributes and transformed coordinates.
+* Appends the line element to the SVG.
+
+----
+//Function for drawing lines in a cartesian plane already defined by an origin (x0, y0) and a scale, inside an SVG element.
+function drawLineInCartesianPlane(svgElement, coordinates1, coordinates2, planeParameters, strokeColor, strokeWidth, strokeDasharray, id) {
+	if (![coordinates1, coordinates2].every(arr => Array.isArray(arr) && arr.length === 2)) {
+		throw new Error("Invalid coordinates: Expecting arrays with x and y values.");
+	}
+
+	// Check if planeParameters is an array of length 6.
+	if (!Array.isArray(planeParameters) || planeParameters.length !== 6) {
+		throw new Error("Invalid coordinates: Expecting an array with x0, y0, scaleX, scaleY, svgWidth and svgHeight values.");
+	}
+
+	// Transform points coordinates to draw it in the SVG element and destructure the coordinates array
+	const transformedCoordinates1 = transformCoordinatesInCartesianPlane(coordinates1, planeParameters);
+	const [xPosition1, yPosition1] = transformedCoordinates1;
+	const transformedCoordinates2 = transformCoordinatesInCartesianPlane(coordinates2, planeParameters);
+	const [xPosition2, yPosition2] = transformedCoordinates2;
+
+	// Create the line element with styling
+	var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+	line.setAttribute("id", id);
+	line.setAttribute("x1", xPosition1);
+	line.setAttribute("y1", yPosition1);
+	line.setAttribute("x2", xPosition2);
+	line.setAttribute("y2", yPosition2);
+	line.setAttribute("stroke", strokeColor);
+	line.setAttribute("stroke-width", strokeWidth);
+	line.setAttribute("stroke-dasharray", strokeDasharray);
+	
+	// Append the line element to the SVG
+	svgElement.appendChild(line);
+}
+----
+
+== 2.2.5 drawPointInCartesianPlane(svgElement, coordinates, planeParameters, color):
+
+* Takes the SVG element, an array of coordinates for the point, plane parameters, and point color as arguments.
+* Validates the coordinate array length and the plane parameters array length.
+* Transforms the coordinates using transformCoordinatesInCartesianPlane.
+* Creates a circle element with the specified color and radius, representing the point.
+* Appends the circle element to the SVG.
+
+----
+//Function for drawing points in a cartesian plane already defined by an origin (x0, y0) and a scale, inside an SVG element.
+function drawPointInCartesianPlane(svgElement, coordinates, planeParameters, color, id) {
+	// Check if coordinates is an array of length 2.
+	if (!Array.isArray(coordinates) || coordinates.length !== 2) {
+		throw new Error("Invalid coordinates: Expecting an array with x and y values.");
+	}
+
+	// Check if planeParameters is an array of length 6.
+	if (!Array.isArray(planeParameters) || planeParameters.length !== 6) {
+		throw new Error("Invalid coordinates: Expecting an array with x0, y0, scaleX, scaleY, svgWidth and svgHeight values.");
+	}
+
+	// Transform point coordinates to draw it in the SVG element and destructure the coordinates array.
+	const transformedCoordinates = transformCoordinatesInCartesianPlane(coordinates, planeParameters);
+	const [xPosition, yPosition] = transformedCoordinates;
+
+	// Create a new circle element.
+	var circleElement = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+
+	// Set attributes for the circle.
+	circleElement.setAttribute("id", id);
+	circleElement.setAttribute("cx", xPosition);
+	circleElement.setAttribute("cy", yPosition);
+	circleElement.setAttribute("r", 3);
+	circleElement.setAttribute("stroke", color);
+	circleElement.setAttribute("fill", color);
+
+	// Append the circle element to the SVG.
+	svgElement.appendChild(circleElement);
+}
+----
+
+== 2.2.6 Example Code:
+
+This example represents a point in the cartesian plane, using these functions and some code to label the point.
+
+* Gets a reference to the SVG element with ID "svg1_3" from the HTML document.
+* Calls setUpCartesianPlane to define the cartesian plane parameters for the SVG element.
+* Calls drawAxesInCartesianPlane to draw the axes and labels.
+* Calls drawPointInCartesianPlane to draw a green point at (5, 10).
+* Calls drawLineInCartesianPlane twice to draw dashed green lines from the point to the x and y axes.
+* Creates a styled text element to display "P (x, y)" with different font sizes for coordinate values.
+* Appends the text element to the SVG.
+
+----
+// svg1_3. Cartesian plane and cartesian coordinates of a point.
+	// Get the SVG element from the DOM
+	var svg1_3 = document.getElementById("svg1_3");
+
+	// Define the parameters asociated to the cartesian plane in the SVG element, to be used in functions related with the cartesian plane.
+	const CartesianPlaneParameters = setUpCartesianPlane(svg1_3, -20, 20, -20, 20);
+
+	// Draw cartesian plane axes and its origin.
+	drawAxesInCartesianPlane(svg1_3, CartesianPlaneParameters, "y-axis", "x-axis", "O");
+	
+	// Draw point P = (5, 10).
+		drawPointInCartesianPlane(svg1_3, [5, 10], CartesianPlaneParameters, "green", "PointP");
+
+	// Dashed lines to mark Point coordinates in x-asis and y-asis.
+		drawLineInCartesianPlane(svg1_3, [5, 0], [5, 10], CartesianPlaneParameters, "green", 1, "5,5", "DashedLine1");
+		drawLineInCartesianPlane(svg1_3, [0, 10], [5, 10], CartesianPlaneParameters, "green", 1, "5,5", "DashedLine2");
+
+	// Write point coordinates
+		const textElement = document.createElementNS("http://www.w3.org/2000/svg", "text");
+
+		// Set attributes for the text element
+		textElement.setAttribute("x", 260);
+		textElement.setAttribute("y", 100);
+		textElement.setAttribute("font-size", "20");
+		textElement.setAttribute("stroke", "green");
+		textElement.setAttribute("fill", "green");
+		textElement.setAttribute("stroke-width", "0.6");
+		textElement.textContent = "P (x";
+
+		// Create child elements for styled text sections
+		//const pElement = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+		const x1Element = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+		const commaElement = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+		const y1Element = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+		const closingParenElement = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+
+		// Set attributes for child elements
+		//pElement.textContent = "P (x";
+		x1Element.setAttribute("dx", "-1");
+		x1Element.setAttribute("dy", "6");
+		x1Element.setAttribute("font-size", "12");
+		x1Element.setAttribute("stroke-width", "0.3");
+		x1Element.textContent = "1";
+		commaElement.setAttribute("dx", "-1");
+		commaElement.setAttribute("dy", "-6");
+		commaElement.setAttribute("font-size", "20");
+		commaElement.setAttribute("stroke-width", "0.6");
+		commaElement.textContent = ", y";
+		y1Element.setAttribute("dx", "-1");
+		y1Element.setAttribute("dy", "6");
+		y1Element.setAttribute("font-size", "12");
+		y1Element.setAttribute("stroke-width", "0.3");
+		y1Element.textContent = "1";
+		closingParenElement.setAttribute("dx", "-1");
+		closingParenElement.setAttribute("dy", "-6");
+		closingParenElement.setAttribute("font-size", "20");
+		closingParenElement.setAttribute("stroke-width", "0.6");
+		closingParenElement.textContent = ")";
+
+		// Append child elements to the text element
+		//textElement.appendChild(pElement);
+		textElement.appendChild(x1Element);
+		textElement.appendChild(commaElement);
+		textElement.appendChild(y1Element);
+		textElement.appendChild(closingParenElement);
+
+		// Append the text element to the SVG
+		svg1_3.appendChild(textElement);	
+----
