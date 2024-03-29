@@ -1,6 +1,4 @@
-= Vectors
-
-== Draw vectors in SVG: lines, markers and labels
+= Draw vectors in SVG: lines, markers and labels
 
 Vectors can be drawn in SVG drawing a line and adding an arrowhead at the end of the line. Best way to add and arrowhead at the en of a line is using markers. Finally, text labels can be added to identify the vector.
 
@@ -67,7 +65,7 @@ This section defines one marker named Brownarrow. Reference https://developer.mo
 - font-weight="bold": Makes the text bold.
 In summary, this SVG code displays a brown line segment with a brown arrowhead pointing from point A to point B. 
 
-== Draw vectors in SVG using JavaScript
+= Draw vectors in SVG using JavaScript
 
 JavaScript code can be used to draw vectors in SVG and define functions to draw vectors.
 
@@ -81,7 +79,7 @@ First, in the HTML code we set up an SVG element and specify and identifier:
     xmlns="http://www.w3.org/2000/svg">  
 </svg>
 ----
-=== 'createMarker' Function
+== 'createMarker' Function
 Then, in the main.js JavaScript file, we define a function 'createMarker' to create marker elements dynamically. this function only takes two parameters to specify two marker attributes (the marker's ID and the marker's fill color), but the function could use more. 
 ----
 function createMarker(id, fillColor) {
@@ -195,7 +193,7 @@ Now, a script element with JavaScript code is created to draw the same vector an
 
 It can be observed that the code needs many lines to create the elements and that are quite repetitive. So, some functions can be defined to make it simpler. Also, instead of insert the code in the HTML code, using <script> ... </script>, the code can be written in the main.js file, taken care that the markers are created before use them.
 
-=== 'drawVector' Function
+== 'drawVector' Function
 So, in addition to the already defined 'createMarker' function, function 'drawVector' is added to main.js:
 
 ----
@@ -301,7 +299,7 @@ drawVector(svg1_1, 24, 210, 150, 5, "brown", 2, "Vector1");
 * Make sure the marker IDs ("Brownarrow", "Bluearrow", "Greenarrow") match the actual IDs used when creating the markers using createMarker.
 * If you want to use different markers for other vectors, you can call drawVector with different color values (which trigger the switch statement) or explicitly set the marker-end attribute in the drawVector function based on your needs.
 
-=== 'writeText' function
+== 'writeText' function
 
 Now, a function 'writeText' is defined in main.js for adding text elements to an SVG element.
 
