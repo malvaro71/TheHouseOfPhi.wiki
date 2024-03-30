@@ -305,3 +305,24 @@ This example represents a point in the cartesian plane, using these functions an
 		// Append the text element to the SVG
 		svg1_3.appendChild(textElement);	
 ----
+= 2.3 Representation of a cartesian plane using JavaScript objects and methods.
+
+Now, we are going to rewrite the previous code using JavaScript objects and methods. This will offer several advantages:
+
+. Improved Organization and Encapsulation:
+
+* Grouping related functionality: All properties and methods specifically related to the cartesian plane can be grouped within a single object, enhancing code structure and modularity.
+* Encapsulating data and behavior: This approach will hide internal implementation details, making the code more maintainable and easier to understand.
+
+. Enhanced Reusability:
+
+* Objects and methods can be easily instantiated and reused in different parts of the website.
+* Multiple cartesian plane objects can be created with distinct properties and behaviors while utilizing shared functionality.
+
+. Better State Management:
+
+* Objects can maintain their own internal state (e.g., plane parameters, drawn elements), simplifying code logic and reducing the need for global variables.
+
+. Potential for Inheritance and Polymorphism:
+
+* Rewriting using objects opens up possibilities for creating specialized objects that inherit properties and methods from a base class, enabling code reuse and flexibility.
