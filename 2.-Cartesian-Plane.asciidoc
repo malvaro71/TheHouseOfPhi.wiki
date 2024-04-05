@@ -41,17 +41,15 @@ function setUpCartesianPlane(svgElement, xMin, xMax, yMin, yMax){
 	return [planeScaleX, planeScaleY, xOrigin, yOrigin, svgWidth, svgHeight];
 }
 ----
-== 2.2.2 drawAxesInCartesianPlane(svgElement, planeParameters, yAxisText, xAxisText, OriginText):
+== 2.2.2 drawAxesInCartesianPlane(svgElement, planeParameters):
 
 * Takes the SVG element, plane parameters array, and text labels for axes and origin as arguments.
 * Validates the plane parameters array length.
-* Draws the x and y axes using the drawVector function (not provided in your code).
-* Creates text elements for axis labels and origin text with specific positioning and styling.
-* Appends the text elements to the SVG.
+* Draws the x and y axes using the drawVector function (see vectors chapter for details).
 
 ----
 // Function for drawing x and y axes in cartesian plane.
-function drawAxesInCartesianPlane(svgElement, planeParameters, yAxisText, xAxisText, OriginText){
+function drawAxesInCartesianPlane(svgElement, planeParameters){
 	
 	// Check if planeParameters is an array of length 6.
 	if (!Array.isArray(planeParameters) || planeParameters.length !== 6) {
@@ -63,48 +61,9 @@ function drawAxesInCartesianPlane(svgElement, planeParameters, yAxisText, xAxisT
 	
 	// y-axis
 		drawVector(svgElement, xOrigin, svgWidth, xOrigin, 0, "brown", 2, "y-axis");
-		writeVerticalText(svgElement, yAxisText, xOrigin, 0, 20, "brown", "brown");
 
 	// x-axis
 		drawVector(svgElement, 0, yOrigin, svgWidth, yOrigin, "brown", 2, "x-axis");
-		// Create a new text element
-		var textElement = document.createElementNS("http://www.w3.org/2000/svg", "text");	
-		// Set the text content
-		textElement.textContent = xAxisText; 
-		// Set attributes for positioning (specify baseline point).
-		textElement.setAttribute("x", svgWidth);
-		textElement.setAttribute("y", yOrigin);
-		//Positions the rightmost character at the specified baseline point.
-		textElement.setAttribute("text-anchor", "end");
-		//Aligns the topmost edge of the first text box with the specified baseline point.
-		textElement.setAttribute("dominant-baseline", "text-before-edge"); 
-		// Set attributes for styling.
-		textElement.setAttribute("font-size", 20);
-		textElement.setAttribute("stroke", "brown");
-		textElement.setAttribute("fill", "brown");
-		textElement.setAttribute("font-weight", "normal");
-		// Add the text element to the SVG.
-		svgElement.appendChild(textElement);
-
-	// Origin.
-		// Create a new text element.
-		var textElement = document.createElementNS("http://www.w3.org/2000/svg", "text");	
-		// Set the text content.
-		textElement.textContent = OriginText; 
-		// Set attributes for positioning (specify baseline point).
-		textElement.setAttribute("x", xOrigin);
-		textElement.setAttribute("y", yOrigin);
-		// Positions the rightmost character at the specified baseline point.
-		textElement.setAttribute("text-anchor", "end");
-		// Aligns the topmost edge of the first text box with the specified baseline point.
-		textElement.setAttribute("dominant-baseline", "text-before-edge"); 
-		// Set attributes for styling.
-		textElement.setAttribute("font-size", 20);
-		textElement.setAttribute("stroke", "brown");
-		textElement.setAttribute("fill", "brown");
-		textElement.setAttribute("font-weight", "normal");
-		// Add the text element to the SVG.
-		svgElement.appendChild(textElement);
 }
 ----
 
@@ -229,11 +188,9 @@ This example represents a point in the cartesian plane, using these functions an
 
 * Gets a reference to the SVG element with ID "svg1_3" from the HTML document.
 * Calls setUpCartesianPlane to define the cartesian plane parameters for the SVG element.
-* Calls drawAxesInCartesianPlane to draw the axes and labels.
+* Calls drawAxesInCartesianPlane to draw the cartesian plane axes.
 * Calls drawPointInCartesianPlane to draw a green point at (5, 10).
 * Calls drawLineInCartesianPlane twice to draw dashed green lines from the point to the x and y axes.
-* Creates a styled text element to display "P (x, y)" with different font sizes for coordinate values.
-* Appends the text element to the SVG.
 
 ----
 // svg1_3. Cartesian plane and cartesian coordinates of a point.
@@ -243,8 +200,8 @@ This example represents a point in the cartesian plane, using these functions an
 	// Define the parameters asociated to the cartesian plane in the SVG element, to be used in functions related with the cartesian plane.
 	const CartesianPlaneParameters = setUpCartesianPlane(svg1_3, -20, 20, -20, 20);
 
-	// Draw cartesian plane axes and its origin.
-	drawAxesInCartesianPlane(svg1_3, CartesianPlaneParameters, "y-axis", "x-axis", "O");
+	// Draw cartesian plane axes.
+	drawAxesInCartesianPlane(svg1_3, CartesianPlaneParameters);
 	
 	// Draw point P = (5, 10).
 		drawPointInCartesianPlane(svg1_3, [5, 10], CartesianPlaneParameters, "green", "PointP");
@@ -252,58 +209,7 @@ This example represents a point in the cartesian plane, using these functions an
 	// Dashed lines to mark Point coordinates in x-asis and y-asis.
 		drawLineInCartesianPlane(svg1_3, [5, 0], [5, 10], CartesianPlaneParameters, "green", 1, "5,5", "DashedLine1");
 		drawLineInCartesianPlane(svg1_3, [0, 10], [5, 10], CartesianPlaneParameters, "green", 1, "5,5", "DashedLine2");
-
-	// Write point coordinates
-		const textElement = document.createElementNS("http://www.w3.org/2000/svg", "text");
-
-		// Set attributes for the text element
-		textElement.setAttribute("x", 260);
-		textElement.setAttribute("y", 100);
-		textElement.setAttribute("font-size", "20");
-		textElement.setAttribute("stroke", "green");
-		textElement.setAttribute("fill", "green");
-		textElement.setAttribute("stroke-width", "0.6");
-		textElement.textContent = "P (x";
-
-		// Create child elements for styled text sections
-		//const pElement = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-		const x1Element = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-		const commaElement = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-		const y1Element = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-		const closingParenElement = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-
-		// Set attributes for child elements
-		//pElement.textContent = "P (x";
-		x1Element.setAttribute("dx", "-1");
-		x1Element.setAttribute("dy", "6");
-		x1Element.setAttribute("font-size", "12");
-		x1Element.setAttribute("stroke-width", "0.3");
-		x1Element.textContent = "1";
-		commaElement.setAttribute("dx", "-1");
-		commaElement.setAttribute("dy", "-6");
-		commaElement.setAttribute("font-size", "20");
-		commaElement.setAttribute("stroke-width", "0.6");
-		commaElement.textContent = ", y";
-		y1Element.setAttribute("dx", "-1");
-		y1Element.setAttribute("dy", "6");
-		y1Element.setAttribute("font-size", "12");
-		y1Element.setAttribute("stroke-width", "0.3");
-		y1Element.textContent = "1";
-		closingParenElement.setAttribute("dx", "-1");
-		closingParenElement.setAttribute("dy", "-6");
-		closingParenElement.setAttribute("font-size", "20");
-		closingParenElement.setAttribute("stroke-width", "0.6");
-		closingParenElement.textContent = ")";
-
-		// Append child elements to the text element
-		//textElement.appendChild(pElement);
-		textElement.appendChild(x1Element);
-		textElement.appendChild(commaElement);
-		textElement.appendChild(y1Element);
-		textElement.appendChild(closingParenElement);
-
-		// Append the text element to the SVG
-		svg1_3.appendChild(textElement);	
+	
 ----
 = 2.3 Representation of a cartesian plane using JavaScript objects and methods.
 
@@ -400,52 +306,13 @@ This method draws the axes and labels using the this.parameters and this.svgElem
 
 ----
 // Draw x and y axes in cartesian plane.
-    drawAxes(yAxisText, xAxisText, originText) {
+    drawAxes() {
        
 		// y-axis
 			this.drawVector([0, this.yMin], [0, this.yMax], "brown", 2, "y-axis");
-			writeVerticalText(this.svgElement, yAxisText, this.OriginX - 5, 0, 20, "brown", "brown");
 
 		// x-axis
 			this.drawVector([this.xMin, 0], [this.xMax, 0], "brown", 2, "x-axis");
-			// Create a new text element
-			const xAxisTextElement = document.createElementNS("http://www.w3.org/2000/svg", "text");	
-			// Set the text content
-			xAxisTextElement.textContent = xAxisText; 
-			// Set attributes for positioning (specify baseline point).
-			xAxisTextElement.setAttribute("x", this.svgHeightNum);
-			xAxisTextElement.setAttribute("y", this.OriginY + 5);
-			//Positions the rightmost character at the specified baseline point.
-			xAxisTextElement.setAttribute("text-anchor", "end");
-			//Aligns the topmost edge of the first text box with the specified baseline point.
-			xAxisTextElement.setAttribute("dominant-baseline", "text-before-edge"); 
-			// Set attributes for styling.
-			xAxisTextElement.setAttribute("font-size", 20);
-			xAxisTextElement.setAttribute("stroke", "brown");
-			xAxisTextElement.setAttribute("fill", "brown");
-			xAxisTextElement.setAttribute("font-weight", "normal");
-			// Add the text element to the SVG.
-			this.svgElement.appendChild(xAxisTextElement);
-
-		// Origin.
-			// Create a new text element.
-			const originTextElement = document.createElementNS("http://www.w3.org/2000/svg", "text");	
-			// Set the text content.
-			originTextElement.textContent = originText; 
-			// Set attributes for positioning (specify baseline point).
-			originTextElement.setAttribute("x", this.OriginX - 5);
-			originTextElement.setAttribute("y", this.OriginY);
-			// Positions the rightmost character at the specified baseline point.
-			originTextElement.setAttribute("text-anchor", "end");
-			// Aligns the topmost edge of the first text box with the specified baseline point.
-			originTextElement.setAttribute("dominant-baseline", "text-before-edge"); 
-			// Set attributes for styling.
-			originTextElement.setAttribute("font-size", 20);
-			originTextElement.setAttribute("stroke", "brown");
-			originTextElement.setAttribute("fill", "brown");
-			originTextElement.setAttribute("font-weight", "normal");
-			// Add the text element to the SVG.
-			this.svgElement.appendChild(originTextElement);
     }
 ----
 
@@ -592,59 +459,10 @@ This code draws a point in a cartesian plane with its x-axis, y-axis and labels 
 
 	// Example usage:
 	const myPlane = new CartesianPlane(svg1_3, -20, 20, -20, 20);
-	myPlane.drawAxes("y-axis", "x-axis", "O");
+	myPlane.drawAxes();
 	myPlane.drawPoint([5, 10], "green", "PointP");
   	myPlane.drawLine([5, 0], [5, 10], "green", 1, "5,5", "DashedLine1");
 	myPlane.drawLine([0, 10], [5, 10], "green", 1, "5,5", "DashedLine2");
-  	
-	// Write point coordinates
-		const textElement = document.createElementNS("http://www.w3.org/2000/svg", "text");
-
-		// Set attributes for the text element
-		textElement.setAttribute("x", 260);
-		textElement.setAttribute("y", 100);
-		textElement.setAttribute("font-size", "20");
-		textElement.setAttribute("stroke", "green");
-		textElement.setAttribute("fill", "green");
-		textElement.setAttribute("stroke-width", "0.6");
-		textElement.textContent = "P (x";
-
-		// Create child elements for styled text sections
-		const x1Element = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-		const commaElement = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-		const y1Element = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-		const closingParenElement = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-
-		// Set attributes for child elements
-		x1Element.setAttribute("dx", "-1");
-		x1Element.setAttribute("dy", "6");
-		x1Element.setAttribute("font-size", "12");
-		x1Element.setAttribute("stroke-width", "0.3");
-		x1Element.textContent = "1";
-		commaElement.setAttribute("dx", "-1");
-		commaElement.setAttribute("dy", "-6");
-		commaElement.setAttribute("font-size", "20");
-		commaElement.setAttribute("stroke-width", "0.6");
-		commaElement.textContent = ", y";
-		y1Element.setAttribute("dx", "-1");
-		y1Element.setAttribute("dy", "6");
-		y1Element.setAttribute("font-size", "12");
-		y1Element.setAttribute("stroke-width", "0.3");
-		y1Element.textContent = "1";
-		closingParenElement.setAttribute("dx", "-1");
-		closingParenElement.setAttribute("dy", "-6");
-		closingParenElement.setAttribute("font-size", "20");
-		closingParenElement.setAttribute("stroke-width", "0.6");
-		closingParenElement.textContent = ")";
-
-		// Append child elements to the text element
-		textElement.appendChild(x1Element);
-		textElement.appendChild(commaElement);
-		textElement.appendChild(y1Element);
-		textElement.appendChild(closingParenElement);
-
-		// Append the text element to the SVG
-		svg1_3.appendChild(textElement);
 ----
  
 
