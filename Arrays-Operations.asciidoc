@@ -1,4 +1,4 @@
-#  ARRAY FUNCTIONS
+#  1.  ARRAY FUNCTIONS
 This document provides information about a collection of functions designed for performing various array operations. These functions are suitable for use in a GitHub Wiki.
 
 ## Functions:
