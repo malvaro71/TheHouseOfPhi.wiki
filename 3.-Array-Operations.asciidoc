@@ -1,35 +1,48 @@
-#  1.  ARRAY FUNCTIONS
+= 3.1 Introduction
 This document provides information about a collection of functions designed for performing various array operations. These functions are suitable for use in a GitHub Wiki.
 
-## Functions:
+= 3.2 Functions:
 
-### validateCoordinates2D(coordinates):
+== 3.2.1 validateCoordinates2D(coordinates):
+
 Purpose: Validates an input array representing 2D coordinates.
-Parameters:
-> coordinates (number[]): An array containing numerical coordinates.
-Throws:
-> TypeError if the input is not an array.
-ValueError if the array is not of length 2 (expecting x and y values), or if it contains non-numeric elements, or if any of its numeric elements are infinite.
-validateCoordinates3D(coordinates):
+
+.Parameters:
+. coordinates (number[]): An array containing numerical coordinates.
+
+.Throws:
+. TypeError if the input is not an array.
+. ValueError if the array is not of length 2 (expecting x and y values), or if it contains non-numeric elements, or if any of its numeric elements are infinite.
+
+== 3.2.2 validateCoordinates3D(coordinates):
+
 Purpose: Validates an input array representing 3D coordinates.
-Parameters:
-coordinates (number[]): An array containing numerical coordinates.
-Throws:
-TypeError if the input is not an array.
-ValueError if the array is not of length 3 (expecting x, y, and z values), or if it contains non-numeric elements, or if any of its numeric elements are infinite.
-validateCoordinates2D3D(coordinates):
+
+.Parameters:
+. coordinates (number[]): An array containing numerical coordinates.
+
+.Throws:
+. TypeError if the input is not an array.
+. ValueError if the array is not of length 3 (expecting x, y, and z values), or if it contains non-numeric elements, or if any of its numeric elements are infinite.
+
+== 3.2.3 validateCoordinates2D3D(coordinates):
+
 Purpose: Validates an input array representing either 2D or 3D coordinates.
-Parameters:
-coordinates (number[]): An array containing numerical coordinates.
-Throws:
-TypeError if the input is not an array.
-ValueError if the array is not of length 2 or 3 (expecting x and y or x, y, and z values), or if it contains non-numeric elements, or if any of its numeric elements are infinite.
-validateObject(input):
+
+.Parameters:
+. coordinates (number[]): An array containing numerical coordinates.
+
+.Throws:
+. TypeError if the input is not an array.
+. ValueError if the array is not of length 2 or 3 (expecting x and y or x, y, and z values), or if it contains non-numeric elements, or if any of its numeric elements are infinite.
+
+== 3.2.4 validateObject(input):
 Purpose: Validates if the input is a valid object (not null).
 Parameters:
-input (*): The value to be validated.
+. input (*): The value to be validated.
 Throws:
-TypeError if the input is not an object or is null.
+. TypeError if the input is not an object or is null.
+
 add(array1, array2):
 Purpose: Calculates the element-wise sum of two input arrays of the same length.
 Parameters:
