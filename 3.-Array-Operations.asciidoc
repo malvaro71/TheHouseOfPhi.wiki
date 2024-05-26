@@ -37,45 +37,67 @@ Purpose: Validates an input array representing either 2D or 3D coordinates.
 . ValueError if the array is not of length 2 or 3 (expecting x and y or x, y, and z values), or if it contains non-numeric elements, or if any of its numeric elements are infinite.
 
 == 3.2.4 validateObject(input):
+
 Purpose: Validates if the input is a valid object (not null).
-Parameters:
+
+.Parameters:
 . input (*): The value to be validated.
-Throws:
+
+.Throws:
 . TypeError if the input is not an object or is null.
 
-add(array1, array2):
+== 3.2.5 add(array1, array2):
+
 Purpose: Calculates the element-wise sum of two input arrays of the same length.
-Parameters:
-array1 (number[]): The first input array containing numbers.
-array2 (number[]): The second input array containing numbers, with the same length as array1.
-Returns:
-number[]: A new array containing the element-wise sum of the input arrays.
-Throws:
-TypeError if the input arrays are not of type number[] or have different lengths.
-dot(vectorA, vectorB):
+
+.Parameters:
+. array1 (number[]): The first input array containing numbers.
+. array2 (number[]): The second input array containing numbers, with the same length as array1.
+
+.Returns:
+. number[]: A new array containing the element-wise sum of the input arrays.
+
+.Throws:
+. TypeError if the input arrays are not of type number[] or have different lengths.
+
+== 3.2.6 dot(vectorA, vectorB):
+
 Purpose: Calculates the dot product (scalar product) of two input vectors.
-Parameters:
-vectorA (number[]): The first input vector represented as a numerical array.
-vectorB (number[]): The second input vector represented as a numerical array, with the same length as vectorA.
-Returns:
-number: The dot product (scalar value) of the input vectors.
-Throws:
-Error if the input vectors have different lengths.
-norm(vector):
+
+.Parameters:
+. vectorA (number[]): The first input vector represented as a numerical array.
+. vectorB (number[]): The second input vector represented as a numerical array, with the same length as vectorA.
+
+.Returns:
+. number: The dot product (scalar value) of the input vectors.
+
+.Throws:
+. Error if the input vectors have different lengths.
+
+== 3.2.7 norm(vector):
+
 Purpose: Calculates the magnitude (Euclidean norm) of a 2D or 3D vector represented as a numerical array.
-Parameters:
-vector (number[]): The input vector represented as a numerical array of length 2 or 3.
-Returns:
-number: The magnitude (Euclidean norm) of the input vector.
-Throws:
-TypeError if the input is not a valid array.
-ValueError (from validateCoordinates2D3D) - Thrown for invalid input dimensions, non-numeric elements or infinite elements.
-multiply(scalar, array):
+
+.Parameters:
+. vector (number[]): The input vector represented as a numerical array of length 2 or 3.
+
+.Returns:
+. number: The magnitude (Euclidean norm) of the input vector.
+
+.Throws:
+. TypeError if the input is not a valid array.
+. ValueError (from validateCoordinates2D3D) - Thrown for invalid input dimensions, non-numeric elements or infinite elements.
+
+== 3.2.8 multiply(scalar, array):
+
 Purpose: Multiplies all elements in an array by a scalar value.
-Parameters:
-scalar (number): The scalar value to multiply with each element.
-array (number[]): The input array containing numerical elements.
-Returns:
-number[]: A new array containing the element-wise products of the scalar and the input array.
-Throws:
-TypeError if the input array is not a valid array or if any element in the input array is not a number.
+
+.Parameters:
+. scalar (number): The scalar value to multiply with each element.
+. array (number[]): The input array containing numerical elements.
+
+.Returns:
+. number[]: A new array containing the element-wise products of the scalar and the input array.
+
+.Throws:
+. TypeError if the input array is not a valid array or if any element in the input array is not a number.
